@@ -172,47 +172,53 @@ async function openRNTuple(file: JsrootFile, name: string, warn: (message: strin
     read: async (names, entry) => {
       const process = (selector: InstanceType<typeof TSelector>) =>
         rntupleProcess(tuple, selector, { firstentry: entry, numentries: 1 });
-      try {
-        return await readWithSelector(columns, names, entry, process);
-      } catch (error) {
-        return readAroundNestedFields(columns, names, entry, process, error, warnOnce);
-      }
+      return readNestedApart(columns, names, entry, process, warnOnce);
     },
   };
 }
 
 /**
- * Fallback after a failed RNTuple pass. JSROOT (7.11 to master of 2026-12)
- * throws reading a nested variable-length field - `vector<string>`,
- * `vector<vector<T>>` - whose inner column holds no elements: podio's
- * `GPFloatKeys`/`GPFloatValues` when no event has float parameters, for
- * instance (seen from entry 1 on). Read every other column in one pass, then
- * each nested field alone; a nested field that still fails is reported and
- * reads as empty. A failure of any other column is rethrown.
+ * Reads an RNTuple entry with its nested variable-length fields -
+ * `vector<string>`, `vector<vector<T>>` - in a pass of their own. JSROOT
+ * (7.11 to 7.12) throws reading such a field whose inner column holds no
+ * elements: podio's `GPFloatKeys`/`GPFloatValues` when no event has float
+ * parameters, for instance (seen from entry 1 on). Reading them apart, and
+ * at the same time as the other columns, keeps that failure from costing a
+ * second read of the other columns, which can be tens of MB. If their pass
+ * fails, each is read alone; one that still fails is reported and reads as
+ * empty. A failure of any other column is thrown.
  */
 const NESTED_VARIABLE = /^vector<(vector<|string>)/;
 
-async function readAroundNestedFields(
+async function readNestedApart(
   columns: ReadonlyMap<string, string>,
   names: Iterable<string>,
   entry: number,
   process: (selector: InstanceType<typeof TSelector>) => Promise<unknown>,
-  original: unknown,
   warn: (key: string, message: string) => void,
 ): Promise<Record<string, unknown>> {
   const wanted = [...new Set(names)].filter(name => columns.has(name));
   const nested = wanted.filter(name => NESTED_VARIABLE.test(columns.get(name) ?? ''));
-  if (nested.length === 0) throw original;
-  const result = await readWithSelector(columns, wanted.filter(name => !nested.includes(name)), entry, process);
-  for (const name of nested) {
+  const plain = wanted.filter(name => !nested.includes(name));
+  const readNested = async (): Promise<Record<string, unknown>> => {
+    if (nested.length === 0) return {};
     try {
-      Object.assign(result, await readWithSelector(columns, [name], entry, process));
-    } catch (error) {
-      warn(name, `JSROOT cannot read RNTuple field '${name}' (entry ${entry}: ${String(error)}); ` +
-        `it reads as empty where this happens - expected when the field holds no values`);
+      return await readWithSelector(columns, nested, entry, process);
+    } catch {
+      const each = await Promise.all(
+        nested.map(name =>
+          readWithSelector(columns, [name], entry, process).catch(error => {
+            warn(name, `JSROOT cannot read RNTuple field '${name}' (entry ${entry}: ${String(error)}); ` +
+              `it reads as empty where this happens - expected when the field holds no values`);
+            return {};
+          }),
+        ),
+      );
+      return Object.assign({}, ...each);
     }
-  }
-  return result;
+  };
+  const [values, nestedValues] = await Promise.all([readWithSelector(columns, plain, entry, process), readNested()]);
+  return Object.assign(values, nestedValues);
 }
 
 /**

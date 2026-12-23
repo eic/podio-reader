@@ -130,6 +130,27 @@ or over HTTP. Measured on `test-data/podio-1.10_bulk.edm4hep.root` (325 kB;
 | one event, `MCParticles` only | 5 kB |
 | one event, all collections | 132 kB |
 
+### RNTuple pages, and the read cache
+
+For RNTuple files, JSROOT (7.11–7.12) reads **every page of the cluster** for
+the columns of vectors - all of podio's collections - whichever entry is
+wanted. Writers often put all entries of a file in one cluster: then one
+event's `MCParticles` costs the whole column. In an ePIC DIS reconstruction
+file (100 events, 35 MB) that is 15.9 MB.
+
+So `PodioFile` keeps the bytes it fetched, up to `cacheBytes` (default 256 MiB,
+least recently used out first; `0` turns it off). Reading the next entries of
+a cluster or a TTree basket then fetches nothing; JSROOT still decompresses
+them on each read. `file.cacheStats` counts hits, misses and bytes held.
+
+Measured on that DIS file, `MCParticles` only, over HTTP with 100 ms per
+request:
+
+| | event 0 | each next event |
+|---|---|---|
+| podio-reader 0.2.0 | 15.9 MB, 0.7 s | 31.6 MB, 1.4 s |
+| with the cache, nested fields read apart | 15.9 MB, 0.8 s | 0 MB, 0.2 s |
+
 ### Other transports
 
 `rangeSource({ name, size, fetchRanges, close? })` turns any transport that
@@ -198,9 +219,13 @@ These come from JSROOT 7.11.2–7.12 and its master branch as of 2026-12.
   in `parity.spec.ts`.
 - **RNTuple nested fields with no values.** Fields such as `vector<string>` or
   `vector<vector<T>>` (for example podio's `GPFloatKeys` when no event has
-  float parameters) make JSROOT throw from entry 1 on. The reader then re-reads
-  those fields one by one. Fields that still fail read as empty, and the
-  reader warns once per field.
+  float parameters) make JSROOT throw from entry 1 on. The reader reads these
+  fields in a pass of their own, alongside the other columns, so their failure
+  doesn't cost a second read of the rest. If that pass fails, it reads them
+  one by one. Fields that still fail read as empty, and the reader warns once
+  per field.
+- **RNTuple pages of vector columns.** JSROOT reads all pages of a cluster for
+  them, whichever entry is wanted (see above).
 
 ## Tests
 

@@ -177,8 +177,8 @@ describe('only the bytes of the requested entry and collections are read', () =>
   // podio-1.10_bulk: 4 events of the usual content plus 3000 SimCalorimeterHits each
   const path = resolve(DATA, 'podio-1.10_bulk.edm4hep.root');
 
-  function countingSource() {
-    const bytes = readFileSync(path);
+  function countingSource(file = path) {
+    const bytes = readFileSync(file);
     const counter = { bytes: 0, calls: 0 };
     const source = rangeSource({
       name: 'bulk.root',
@@ -194,9 +194,12 @@ describe('only the bytes of the requested entry and collections are read', () =>
     return { source, counter, size: bytes.length };
   }
 
+  // without the read cache: the bytes of each read are counted
+  const uncached = { ...quiet, cacheBytes: 0 };
+
   it('reads one small collection with a small fraction of the frame', async () => {
     const one = countingSource();
-    const file = await PodioFile.open(one.source, quiet);
+    const file = await PodioFile.open(one.source, uncached);
     await file.readFrame(0, { collections: ['MCParticles'] }); // reads the events tree header once
     const opened = one.counter.bytes;
     const calls = one.counter.calls;
@@ -206,7 +209,7 @@ describe('only the bytes of the requested entry and collections are read', () =>
     expect(one.counter.calls - calls).toBeLessThanOrEqual(2); // one batched request per pass
 
     const all = countingSource();
-    const whole = await PodioFile.open(all.source, quiet);
+    const whole = await PodioFile.open(all.source, uncached);
     await whole.readFrame(0, { collections: ['MCParticles'] });
     const opened2 = all.counter.bytes;
     expect((await whole.readFrame(2)).collections.get('CaloHits')!.elements).toHaveLength(3000);
@@ -215,6 +218,34 @@ describe('only the bytes of the requested entry and collections are read', () =>
     expect(oneCollection).toBeGreaterThan(0);
     expect(oneCollection).toBeLessThan(wholeFrame / 10);
     expect(opened + oneCollection).toBeLessThan(one.size / 4);
+  });
+
+  it.each([
+    ['TTree', path],
+    ['RNTuple', resolve(DATA, 'podio-1.10_rntuple.edm4hep.root')],
+  ])('%s: fetches bytes once for several entries, with the same result', async (_, file) => {
+    const cached = countingSource(file);
+    const plain = countingSource(file);
+    const withCache = await PodioFile.open(cached.source, quiet);
+    const without = await PodioFile.open(plain.source, uncached);
+    const entries = await withCache.entries();
+    for (let entry = 0; entry < entries; entry++) {
+      expect(await withCache.readEventJson(entry)).toEqual(await without.readEventJson(entry));
+    }
+    const fetched = cached.counter.bytes;
+    expect(fetched).toBeLessThan(plain.counter.bytes);
+    // again: nothing new is fetched
+    for (let entry = 0; entry < entries; entry++) await withCache.readEventJson(entry);
+    expect(cached.counter.bytes).toBe(fetched);
+    expect(withCache.cacheStats.hits).toBeGreaterThan(0);
+    expect(without.cacheStats).toEqual({ hits: 0, misses: 0, bytes: 0 });
+  });
+
+  it('keeps the cache within its size', async () => {
+    const small = countingSource();
+    const file = await PodioFile.open(small.source, { ...quiet, cacheBytes: 64 * 1024 });
+    for (let entry = 0; entry < 4; entry++) await file.readFrame(entry);
+    expect(file.cacheStats.bytes).toBeLessThanOrEqual(64 * 1024);
   });
 
   it('rejects a transport that returns the wrong number of bytes', async () => {

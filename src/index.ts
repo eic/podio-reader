@@ -1,7 +1,8 @@
 /**
  * podio-reader - reads podio Frame files (EDM4hep, EDM4eic, any podio
  * datamodel; TTree or RNTuple backend) in the browser or in node through
- * JSROOT. Only the bytes of the requested entry and collections are read.
+ * JSROOT. Only the collections requested are read, and fetched bytes are
+ * cached for the next entries (PodioFileOptions.cacheBytes).
  *
  *   const file = await PodioFile.open(fileOrUrl);
  *   const frame = await file.readFrame(0, { collections: ['MCParticles'] });
@@ -17,5 +18,6 @@ export * from './datamodel.js';
 export * from './version.js';
 export * from './collection-id.js';
 export * from './range-source.js';
+export type { ReadCacheStats } from './read-cache.js';
 export type { Dataset, RootSource, JsrootFile } from './backend.js';
 export { normalizeTypeName } from './backend.js';
