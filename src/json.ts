@@ -15,6 +15,13 @@
  *   - an ID that resolves to no collection of the frame (unset relation,
  *     collection not written) -> `{collectionID: 4294967295, index: -1}`
  *
+ * `layout: 'legacy'` gives the output of edm4hep2json built with podio <= 1.0
+ * instead (podio 1.1 changed both rules in its to_json templates):
+ *   - OneToOne relation -> `ObjectID` (no array)
+ *   - subset collection -> the referenced objects themselves, as rendered in
+ *     their own collection; an ObjectID where that collection is not in the
+ *     frame or the ID does not resolve (edm4hep2json crashes there)
+ *
  * Differences from edm4hep2json: every collection type is converted (it skips
  * types outside EDM4hep, e.g. EDM4eic); `edm4hepVersion` is the version the
  * file records (edm4hep2json prints its own build version); 64-bit integers
@@ -50,6 +57,11 @@ export interface PodioJsonOptions {
    * podio's JSON. 'raw': keep the IDs stored in the file.
    */
   readonly relationIds?: 'podio' | 'raw';
+  /**
+   * 'current' (default): podio >= 1.1's JSON. 'legacy': podio <= 1.0's (see
+   * above).
+   */
+  readonly layout?: 'current' | 'legacy';
 }
 
 /** One frame as an edm4hep2json event object. */
@@ -64,6 +76,23 @@ export function toPodioJson(frame: PodioFrame, options: PodioJsonOptions = {}): 
     return resolves ? { collectionID: oid.collectionID, index: oid.index } : { ...INVALID_OBJECT_ID };
   };
 
+  const legacy = options.layout === 'legacy';
+  const rendered = new Map<PodioCollection, unknown[]>();
+  for (const collection of frame.collections.values()) {
+    if (!(legacy && collection.kind === 'subset')) rendered.set(collection, renderElements(collection, id, legacy));
+  }
+  if (legacy) {
+    // podio <= 1.0 writes a subset as the objects it references
+    const byId = new Map([...rendered].map(([c, elements]) => [c.id, elements]));
+    for (const collection of frame.collections.values()) {
+      if (collection.kind !== 'subset') continue;
+      rendered.set(collection, collection.elements.map(value => {
+        const oid = value as ObjectID;
+        return byId.get(oid.collectionID)?.[oid.index] ?? id(value);
+      }));
+    }
+  }
+
   const event: PodioJsonEvent = {};
   for (const collection of frame.collections.values()) {
     event[collection.name] = {
@@ -71,7 +100,7 @@ export function toPodioJson(frame: PodioFrame, options: PodioJsonOptions = {}): 
       collType: collection.type,
       ...(collection.schemaVersion === undefined ? {} : { collSchemaVersion: collection.schemaVersion }),
       isSubsetColl: collection.isSubset,
-      collection: renderElements(collection, id),
+      collection: rendered.get(collection)!,
     };
   }
   if (options.podioVersion !== undefined) event['podioVersion'] = options.podioVersion;
@@ -79,7 +108,7 @@ export function toPodioJson(frame: PodioFrame, options: PodioJsonOptions = {}): 
   return event;
 }
 
-function renderElements(collection: PodioCollection, id: (value: unknown) => ObjectID): unknown[] {
+function renderElements(collection: PodioCollection, id: (value: unknown) => ObjectID, legacy: boolean): unknown[] {
   switch (collection.kind) {
     case 'subset':
       return collection.elements.map(id);
@@ -95,7 +124,7 @@ function renderElements(collection: PodioCollection, id: (value: unknown) => Obj
       return collection.elements.map(element => {
         const obj = { ...(element as Record<string, unknown>) };
         for (const { name, many } of collection.relations) {
-          obj[name] = many ? (obj[name] as unknown[]).map(id) : [id(obj[name])];
+          obj[name] = many ? (obj[name] as unknown[]).map(id) : legacy ? id(obj[name]) : [id(obj[name])];
         }
         return obj;
       });

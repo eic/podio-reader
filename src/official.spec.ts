@@ -83,6 +83,17 @@ describe.skipIf(present.length === 0)('official podio and EDM4hep test files', (
         if (category === 'events') {
           const json = await file.readEventJson(entry);
           expect(() => JSON.stringify(json, bigintReplacer)).not.toThrow();
+          // the layout of the file's own edm4hep2json: legacy below podio 1.1
+          const legacy = await file.readEventJson(entry, { layout: 'legacy' });
+          expect(() => JSON.stringify(legacy, bigintReplacer)).not.toThrow();
+          for (const collection of frame.collections.values()) {
+            const rendered = (legacy[collection.name] as { collection: Record<string, unknown>[] }).collection;
+            expect(rendered).toHaveLength(collection.elements.length);
+            if (collection.kind !== 'datatype') continue;
+            for (const relation of collection.relations.filter(r => !r.many)) {
+              for (const element of rendered) expect(isObjectID(element[relation.name]), `${name} ${collection.name}.${relation.name}`).toBe(true);
+            }
+          }
         }
       }
     }
