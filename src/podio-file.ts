@@ -17,6 +17,7 @@ import { PodioJsonEvent, PodioJsonOptions, toPodioJson } from './json.js';
 import { CollectionLayout, findDatatype, layoutCollections } from './layout.js';
 import { CollectionInfo, FileMetadata, inferCollections, readMetadata } from './metadata.js';
 import { Version, isOlderThan, versionString } from './version.js';
+import { ReadCacheStats, cacheReads } from './read-cache.js';
 
 export interface PodioFileOptions {
   /** Where recoverable problems are reported; default `console.warn`. */
@@ -35,6 +36,12 @@ export interface PodioFileOptions {
    * before 0.16.99 need them to name their relations.
    */
   readonly datamodels?: Readonly<Record<string, string | object>>;
+  /**
+   * Bytes of the file kept in memory between reads (default 256 MiB; 0: none),
+   * so that neighbouring entries do not fetch the same baskets or pages again.
+   * Not used for an `ArrayBuffer` source, which is in memory already.
+   */
+  readonly cacheBytes?: number;
 }
 
 export interface ReadFrameOptions {
@@ -72,12 +79,18 @@ export class PodioFile {
     private readonly warn: (message: string) => void,
     private readonly useDefinitions: boolean,
     private readonly supplied: ReadonlyMap<string, DatamodelDefinition>,
+    /** How the read cache (PodioFileOptions.cacheBytes) is used. */
+    readonly cacheStats: Readonly<ReadCacheStats>,
   ) {}
 
   /** Opens a podio file: a URL or path, a `File`/`Blob`, an `ArrayBuffer` or a JSROOT `FileProxy`. */
   static async open(source: RootSource, options: PodioFileOptions = {}): Promise<PodioFile> {
     const warn = options.onWarning ?? ((message: string) => console.warn(message));
     const rootFile = await openRootFile(source);
+    const cacheStats = cacheReads(
+      rootFile as unknown as Parameters<typeof cacheReads>[0],
+      source instanceof ArrayBuffer ? 0 : (options.cacheBytes ?? 256 * 1024 * 1024),
+    );
     const metadata = await readMetadata(rootFile, warn);
     const name =
       typeof source === 'string'
@@ -89,7 +102,7 @@ export class PodioFile {
         parseDatamodelDefinition(model, typeof definition === 'string' ? definition : JSON.stringify(definition)),
       ]),
     );
-    return new PodioFile(rootFile, metadata, name, warn, options.useStoredDefinitions ?? true, supplied);
+    return new PodioFile(rootFile, metadata, name, warn, options.useStoredDefinitions ?? true, supplied, cacheStats);
   }
 
   /**
@@ -137,7 +150,6 @@ export class PodioFile {
     return (await this.category(category)).layouts.get(name);
   }
 
-  /** Reads one frame: the requested collections and the frame parameters. */
   /**
    * Without podio_metadata a subset collection's type is unknown until its
    * ObjectIDs are read: take it from the collection they point into.
@@ -161,6 +173,7 @@ export class PodioFile {
     }
   }
 
+  /** Reads one frame: the requested collections and the frame parameters. */
   async readFrame(entry: number, options: ReadFrameOptions = {}): Promise<PodioFrame> {
     const categoryName = options.category ?? 'events';
     const state = await this.category(categoryName);
