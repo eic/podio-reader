@@ -88,16 +88,27 @@ differences:
 - `collSchemaVersion` and `isSubsetColl` are always written. Older
   `edm4hep2json` versions omit them.
 
-The output always follows the current podio JSON conventions, whatever podio
-wrote the file. The `edm4hep2json` of EDM4hep 0.10 / podio 0.17 differs in
-three ways:
-- a OneToOne relation is a bare `ObjectID`;
-- a subset collection lists the referenced objects themselves;
-- `edm4hepVersion` is its own build version. podio < 1.0 records no datamodel
-  version in the file, so this package omits the field.
+### Older layout: `layout: 'legacy'`
 
-The parity spec converts our output to those conventions for the podio 0.17
-file and compares the values one by one.
+podio 1.1 changed two rules in its `to_json` templates. The `edm4hep2json`
+built with podio <= 1.0 writes:
+- a OneToOne relation as a bare `ObjectID`, not an array of one;
+- a subset collection as the referenced objects themselves, not their IDs.
+
+| `layout` | output |
+|---|---|
+| `'current'` (default) | podio >= 1.1's layout, whatever podio wrote the file |
+| `'legacy'` | podio <= 1.0's layout. Where a subset's target collection was not read or an ID does not resolve, the entry stays an `ObjectID` (that `edm4hep2json` crashes there) |
+| `'auto'` | the layout of the `edm4hep2json` of the podio that wrote the file: `'legacy'` below podio 1.1 (`file.edm4hep2jsonLayout`) |
+
+```ts
+const event = await file.readEventJson(0, { layout: 'auto' });
+```
+
+The parity spec reads the podio 0.17 file with `'auto'` and compares it with
+that podio's `edm4hep2json` output. One more difference there:
+`edm4hepVersion` is that converter's own build version. podio < 1.0 records
+no datamodel version in the file, so this package omits the field.
 
 ## Only the requested bytes are read
 

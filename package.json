@@ -1,6 +1,6 @@
 {
   "name": "podio-reader",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read podio Frame files (EDM4hep or any podio datamodel; TTree or RNTuple) in the browser or node through JSROOT: objects with their relations, or edm4hep2json's JSON.",
   "license": "MIT",
   "repository": {

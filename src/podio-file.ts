@@ -16,7 +16,7 @@ import { ObjectID, PARAMETER_COLUMNS, PodioCollection, PodioFrame, buildCollecti
 import { PodioJsonEvent, PodioJsonOptions, toPodioJson } from './json.js';
 import { CollectionLayout, findDatatype, layoutCollections } from './layout.js';
 import { CollectionInfo, FileMetadata, inferCollections, readMetadata } from './metadata.js';
-import { Version, versionString } from './version.js';
+import { Version, isOlderThan, versionString } from './version.js';
 
 export interface PodioFileOptions {
   /** Where recoverable problems are reported; default `console.warn`. */
@@ -47,6 +47,11 @@ export interface ReadFrameOptions {
 export interface ReadJsonOptions extends ReadFrameOptions {
   /** See PodioJsonOptions.relationIds; default 'podio'. */
   readonly relationIds?: 'podio' | 'raw';
+  /**
+   * See PodioJsonOptions.layout; default 'current'. 'auto': the layout of the
+   * edm4hep2json of the podio that wrote the file ('legacy' below podio 1.1).
+   */
+  readonly layout?: 'current' | 'legacy' | 'auto';
 }
 
 interface CategoryState {
@@ -85,6 +90,16 @@ export class PodioFile {
       ]),
     );
     return new PodioFile(rootFile, metadata, name, warn, options.useStoredDefinitions ?? true, supplied);
+  }
+
+  /**
+   * The JSON layout of the edm4hep2json built with the podio that wrote this
+   * file: 'legacy' for podio < 1.1. Files without a podio version (no
+   * podio_metadata) count as current.
+   */
+  get edm4hep2jsonLayout(): 'current' | 'legacy' {
+    const v = this.metadata.podioVersion;
+    return v && isOlderThan(v, 1, 1, 0) ? 'legacy' : 'current';
   }
 
   /** podio version that wrote the file (undefined for files without metadata). */
@@ -192,6 +207,7 @@ export class PodioFile {
       edm4hepVersion: edm4hep && versionString(edm4hep),
       knownCollections: known,
       relationIds: options.relationIds,
+      layout: options.layout === 'auto' ? this.edm4hep2jsonLayout : options.layout,
     };
     return toPodioJson(frame, jsonOptions);
   }

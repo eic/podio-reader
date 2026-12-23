@@ -40,39 +40,6 @@ function lossy64(value: unknown): unknown {
   return value;
 }
 
-type Json = Record<string, unknown>;
-
-/**
- * edm4hep2json of EDM4hep 0.10 / podio 0.17 wrote two things differently
- * from current podio, which this package follows: a OneToOne relation is a
- * bare ObjectID (now an array of one), and a subset collection lists the
- * referenced objects themselves (now their ObjectIDs). Bring our event to the
- * old convention, so the values are still compared one by one.
- */
-function toLegacyJson(ours: Json, file: PodioFile): Json {
-  const byId = new Map<unknown, Json[]>();
-  for (const c of Object.values(ours)) {
-    if (c && typeof c === 'object' && !(c as Json)['isSubsetColl']) {
-      byId.set((c as Json)['collID'], (c as Json)['collection'] as Json[]);
-    }
-  }
-  const out: Json = {};
-  for (const [name, c] of Object.entries(ours)) {
-    if (!c || typeof c !== 'object') { out[name] = c; continue; }
-    const coll = c as Json;
-    const valueType = String(coll['collType']).replace(/Collection$/, '');
-    const oneToOne = new Set(file.datatype(valueType)?.oneToOneRelations.map(r => r.name));
-    const elements = (coll['collection'] as Json[]).map(e =>
-      coll['isSubsetColl']
-        ? byId.get(e['collectionID'])![e['index'] as number]
-        : Object.fromEntries(Object.entries(e).map(([k, v]) =>
-            [k, oneToOne.has(k) ? (v as unknown[])[0] : v])),
-    );
-    out[name] = { ...coll, collection: elements };
-  }
-  return out;
-}
-
 const FILES = [
   { file: 'podio-1.10_ttree', backend: 'ttree' },
   { file: 'podio-1.10_rntuple', backend: 'rntuple' },
@@ -80,6 +47,7 @@ const FILES = [
   { file: 'podio-1.2_ttree', backend: 'ttree' },
   { file: 'podio-1.2_dangling', backend: 'ttree' },
   // no dangling variant: that edm4hep2json crashes on relations into unwritten collections
+  // written (and its reference converted) with podio 0.17: JSON layout of podio <= 1.0
   { file: 'podio-0.17_ttree', backend: 'ttree', legacyJson: true },
   // podio-1.10_ttree with podio_metadata removed: everything inferred from the branches
   { file: 'podio-1.10_no-metadata', reference: 'podio-1.10_ttree', backend: 'ttree', noMetadata: true },
@@ -106,8 +74,9 @@ describe.each(CASES)('$file ($layout) matches edm4hep2json', ({ file, reference:
 
   it.each(Object.keys(reference))('%s', async eventKey => {
     const entry = Number(eventKey.replace('Event ', ''));
-    const read = await podio.readEventJson(entry);
-    const ours = legacyJson ? toLegacyJson(read as unknown as Json, podio) : read;
+    // the reference comes from the edm4hep2json of the podio that wrote the file
+    expect(podio.edm4hep2jsonLayout).toBe(legacyJson ? 'legacy' : 'current');
+    const ours = await podio.readEventJson(entry, { layout: 'auto' });
     const theirs = reference[eventKey];
 
     if (noMetadata) {

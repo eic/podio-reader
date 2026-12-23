@@ -126,6 +126,24 @@ describe('podio 1.10 TTree file', () => {
     expect(Object.keys(all)).toEqual(['Event 0', 'Event 1', 'Event 2']);
   });
 
+  it("writes podio <= 1.0's JSON layout on request", async () => {
+    expect(file.edm4hep2jsonLayout).toBe('current');
+    const current = await file.readEventJson(0);
+    expect(await file.readEventJson(0, { layout: 'auto' })).toEqual(current);
+    const legacy = await file.readEventJson(0, { layout: 'legacy' });
+    type Coll = { collection: Record<string, unknown>[] };
+    const reco = (e: typeof legacy) => (e['ReconstructedParticles'] as unknown as Coll).collection[0]!;
+    // OneToOne: a bare ObjectID instead of an array of one; OneToMany unchanged
+    expect(reco(legacy)['decayVertex']).toEqual((reco(current)['decayVertex'] as unknown[])[0]);
+    expect(reco(legacy)['tracks']).toEqual(reco(current)['tracks']);
+    // subset: the referenced objects themselves
+    const particles = (legacy['MCParticles'] as unknown as Coll).collection;
+    expect((legacy['Photons'] as unknown as Coll).collection).toEqual([particles[3], particles[4]]);
+    // ... or the ObjectIDs where the referenced collection was not read
+    const photonsOnly = await file.readEventJson(0, { layout: 'legacy', collections: ['Photons'] });
+    expect((photonsOnly['Photons'] as unknown as Coll).collection).toEqual((current['Photons'] as unknown as Coll).collection);
+  });
+
   it('rejects entries and categories the file does not have', async () => {
     await expect(file.readFrame(3)).rejects.toThrow(/holds 3 entries/);
     await expect(file.readFrame(0, { category: 'nope' })).rejects.toThrow(/No frame category 'nope'/);
@@ -133,6 +151,12 @@ describe('podio 1.10 TTree file', () => {
 });
 
 describe('podio 0.17 TTree file', () => {
+  it("takes podio <= 1.0's JSON layout for 'auto'", async () => {
+    const file = await PodioFile.open(resolve(DATA, 'podio-0.17_ttree.edm4hep.root'), quiet);
+    expect(file.edm4hep2jsonLayout).toBe('legacy');
+    expect(await file.readEventJson(0, { layout: 'auto' })).toEqual(await file.readEventJson(0, { layout: 'legacy' }));
+  });
+
   it('reads frame parameters from the PARAMETERS branch (podio < 0.99.99)', async () => {
     const file = await PodioFile.open(resolve(DATA, 'podio-0.17_ttree.edm4hep.root'), quiet);
     expect(file.podioVersion).toEqual({ major: 0, minor: 17, patch: 4 });
