@@ -113,11 +113,13 @@ round trip.
 | TTree, podio >= 1.3 (struct `CollectionTypeInfo`) | tested (podio 1.10, EDM4hep 1.3) |
 | TTree, podio 0.16.4–1.2 (tuple `CollectionTypeInfo` + `idTable`) | tested (podio 1.2, EDM4hep 0.99.1) |
 | RNTuple (ROOT >= 6.34 format), podio >= 1.3 | tested (podio 1.10). See limitations. |
+| RNTuple, podio 1.3–1.6 | checked (EDM4hep 0.99.1–0.99.4 official files) |
 | RNTuple, podio <= 1.2 metadata layout | implemented, untested |
 | Frame parameters, `GP*` branches (podio >= 0.99.99) | tested |
 | TTree, podio 0.16.4–0.17 (tuple metadata, `PARAMETERS`, no datamodel versions) | tested (podio 0.17.4, EDM4hep 0.10.5) |
 | Frame parameters, `PARAMETERS` object (podio < 0.99.99) | tested (podio 0.17.4) |
-| Index-based branch names (`Coll#0`, podio < 0.16.99) | implemented from podio's reader, untested |
+| Index-based branch names (`Coll#0`, podio < 0.16.99) | checked (podio 0.16–0.16.06 official files) |
+| No stored datamodel definition (podio < 0.16.03) | pass `datamodels` to `open`; checked against the branches |
 | Files without `podio_metadata` (trimmed copies) | tested. See below. |
 | Datamodels that store no definition | tested. Relations and vector members are inferred from branch names. |
 | Pre-Frame podio files (< 0.16), pre-release RNTuple | not supported (clear error) |
@@ -139,6 +141,21 @@ What the branches do not record is left out rather than guessed:
 Otherwise the JSON equals `edm4hep2json`'s for the same file. This is pinned
 by `podio-1.10_no-metadata` in `parity.spec.ts`.
 
+### Supplying datamodel definitions
+
+```ts
+const file = await PodioFile.open(source, { datamodels: { edm4hep: definitionJson } });
+```
+
+The definitions are the JSON that podio stores in `EDMDefinitions`, as text
+or parsed. They are used for the datamodels the file does not store.
+
+- Files from podio < 0.16.03 store none. Their index-based branch names cannot
+  be read without one.
+- The reader checks a definition against the branches. A definition from
+  another version of the datamodel is rejected instead of mislabelling
+  relations.
+
 ## Known limitations
 
 These come from JSROOT 7.11.2–7.12 and its master branch as of 2026-12.
@@ -158,6 +175,7 @@ These come from JSROOT 7.11.2–7.12 and its master branch as of 2026-12.
 ```bash
 npm ci
 npm run fetch-official-test-files   # optional: podio's and EDM4hep's own test files; their specs skip without them
+                                    # (behind an HTTPS proxy: NODE_USE_ENV_PROXY=1, Node >= 22.21)
 npm test
 npm run build                       # tsc -> dist/
 ```

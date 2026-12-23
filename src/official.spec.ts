@@ -21,10 +21,25 @@ const present = listed.map(f => f.name).filter(name => existsSync(resolve(DIR, n
 const isObjectID = (v: unknown): v is ObjectID =>
   !!v && typeof v === 'object' && 'collectionID' in v && 'index' in v;
 
+/**
+ * podio < 0.16.03 stored no datamodel definition, and its index-based branch
+ * names need one: supply podio's test datamodel as the 0.16.04 file stores
+ * it. The reader checks that it matches the branches.
+ */
+async function storedDefinitions(name: string): Promise<Record<string, object>> {
+  const file = await PodioFile.open(resolve(DIR, name), { onWarning: () => {} });
+  return Object.fromEntries([...file.metadata.datamodels].map(([model, d]) => [model, d.raw as object]));
+}
+const DEFINITIONS_FROM = 'podio_v00-16-04_example_frame.root';
+
 describe.skipIf(present.length === 0)('official podio and EDM4hep test files', () => {
   it.each(present)('%s: every frame reads and is consistent', async name => {
     const warnings: string[] = [];
-    const file = await PodioFile.open(resolve(DIR, name), { onWarning: w => warnings.push(w) });
+    let file = await PodioFile.open(resolve(DIR, name), { onWarning: w => warnings.push(w) });
+    if (file.metadata.datamodels.size === 0 && present.includes(DEFINITIONS_FROM)) {
+      const datamodels = await storedDefinitions(DEFINITIONS_FROM);
+      file = await PodioFile.open(resolve(DIR, name), { onWarning: w => warnings.push(w), datamodels });
+    }
     expect(file.metadata.hasMetadata).toBe(true);
     expect(file.categories).toContain('events');
 

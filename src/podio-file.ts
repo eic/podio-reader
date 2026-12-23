@@ -11,7 +11,7 @@
  */
 
 import { Dataset, JsrootFile, RootSource, openDataset, openRootFile, streamedClassVersions } from './backend.js';
-import { DatatypeDef } from './datamodel.js';
+import { DatamodelDefinition, DatatypeDef, parseDatamodelDefinition } from './datamodel.js';
 import { ObjectID, PARAMETER_COLUMNS, PodioCollection, PodioFrame, buildCollection, buildParameters, makeFrame } from './frame.js';
 import { PodioJsonEvent, PodioJsonOptions, toPodioJson } from './json.js';
 import { CollectionLayout, findDatatype, layoutCollections } from './layout.js';
@@ -28,6 +28,13 @@ export interface PodioFileOptions {
    * podio < 0.16.99 need the definitions.
    */
   readonly useStoredDefinitions?: boolean;
+  /**
+   * Datamodel definitions to use where the file stores none, by datamodel
+   * name: the JSON podio stores in `EDMDefinitions` (as text or parsed).
+   * Files written by podio before 0.16.03 store no definitions, and those
+   * before 0.16.99 need them to name their relations.
+   */
+  readonly datamodels?: Readonly<Record<string, string | object>>;
 }
 
 export interface ReadFrameOptions {
@@ -59,6 +66,7 @@ export class PodioFile {
     readonly sourceName: string,
     private readonly warn: (message: string) => void,
     private readonly useDefinitions: boolean,
+    private readonly supplied: ReadonlyMap<string, DatamodelDefinition>,
   ) {}
 
   /** Opens a podio file: a URL or path, a `File`/`Blob`, an `ArrayBuffer` or a JSROOT `FileProxy`. */
@@ -70,7 +78,13 @@ export class PodioFile {
       typeof source === 'string'
         ? source
         : ((source as { name?: string }).name ?? rootFile.getFileName?.() ?? 'unknown.root');
-    return new PodioFile(rootFile, metadata, name, warn, options.useStoredDefinitions ?? true);
+    const supplied = new Map(
+      Object.entries(options.datamodels ?? {}).map(([model, definition]) => [
+        model,
+        parseDatamodelDefinition(model, typeof definition === 'string' ? definition : JSON.stringify(definition)),
+      ]),
+    );
+    return new PodioFile(rootFile, metadata, name, warn, options.useStoredDefinitions ?? true, supplied);
   }
 
   /** podio version that wrote the file (undefined for files without metadata). */
@@ -90,7 +104,7 @@ export class PodioFile {
 
   /** The definition of a datatype from the file's stored datamodels, e.g. `edm4hep::MCParticle`. */
   datatype(type: string): DatatypeDef | undefined {
-    return findDatatype(this.metadata.datamodels, type);
+    return findDatatype(this.metadata.datamodels, type) ?? findDatatype(this.supplied, type);
   }
 
   /** Number of entries (frames) of a category. */
@@ -209,7 +223,8 @@ export class PodioFile {
       throw new Error(`No frame category '${name}' in ${this.sourceName}; it has: ${this.categories.join(', ') || 'none'}`);
     }
     const infos = this.metadata.categories.get(name) ?? inferCollections(dataset, streamedClassVersions(this.rootFile));
-    const definitions = this.useDefinitions ? this.metadata.datamodels : new Map();
+    const definitions = new Map(this.supplied);
+    if (this.useDefinitions) for (const [n, d] of this.metadata.datamodels) definitions.set(n, d);
     const layouts = layoutCollections(infos, dataset.columns, definitions, this.metadata.podioVersion);
     return { dataset, infos, layouts: new Map(layouts.map(l => [l.info.name, l])) };
   }

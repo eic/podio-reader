@@ -81,6 +81,37 @@ export function findDatatype(
  * @param columns  the category's top-level columns (name -> normalised type)
  * @param version  podio version of the file; undefined means "current scheme"
  */
+/**
+ * A definition from another version of the datamodel would mislabel
+ * relations silently: check that the branches it implies exist and, for
+ * podio's index-based names, that it accounts for all of them.
+ */
+function checkDefinitionAgainstBranches(
+  info: CollectionInfo,
+  valueType: string,
+  definition: DatatypeDef,
+  columns: ReadonlyMap<string, string>,
+  indexBased: boolean,
+): void {
+  if (!columns.has(info.name)) return; // collection not stored in this tree
+  const relations = [...definition.oneToManyRelations, ...definition.oneToOneRelations];
+  const expected = indexBased
+    ? [...relations.map((_, i) => `${info.name}#${i}`), ...definition.vectorMembers.map((_, i) => `${info.name}_${i}`)]
+    : [...relations, ...definition.vectorMembers].map(m => `_${info.name}_${m.name}`);
+  const missing = expected.filter(c => !columns.has(c));
+  const extra = indexBased
+    ? [...columns.keys()].filter(c => c.startsWith(`${info.name}#`) && !expected.includes(c))
+    : [];
+  if (missing.length || extra.length) {
+    throw new Error(
+      `The definition of ${valueType} does not match the branches of '${info.name}'` +
+        (missing.length ? `; missing: ${missing.join(', ')}` : '') +
+        (extra.length ? `; not in the definition: ${extra.join(', ')}` : '') +
+        ' - is it from another version of the datamodel?',
+    );
+  }
+}
+
 export function layoutCollections(
   infos: readonly CollectionInfo[],
   columns: ReadonlyMap<string, string>,
@@ -118,6 +149,7 @@ export function layoutCollections(
     }
 
     if (definition) {
+      checkDefinitionAgainstBranches(info, valueType, definition, columns, indexBased);
       const ordered = [
         ...definition.oneToManyRelations.map(r => ({ def: r, many: true })),
         ...definition.oneToOneRelations.map(r => ({ def: r, many: false })),

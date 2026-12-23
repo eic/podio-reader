@@ -221,6 +221,27 @@ describe('a file without podio_metadata (podio-1.10_no-metadata: the trees of po
     expect(infos.get('RecoMCLinks')?.type).toBe('podio::LinkCollection');
   });
 
+  it('uses supplied datamodel definitions, and rejects ones that do not match the branches', async () => {
+    const stored = await PodioFile.open(resolve(DATA, 'podio-1.10_ttree.edm4hep.root'), quiet);
+    const edm4hep = stored.metadata.datamodels.get('edm4hep')!.raw as {
+      datatypes: Record<string, { OneToManyRelations?: string[] }>;
+    };
+    const supplied = await PodioFile.open(resolve(DATA, 'podio-1.10_no-metadata.edm4hep.root'), {
+      ...quiet,
+      datamodels: { edm4hep },
+    });
+    expect(supplied.datatype('edm4hep::MCParticle')?.oneToManyRelations.map(r => r.name)).toEqual(['parents', 'daughters']);
+    expect((await supplied.readFrame(0)).collections.get('MCParticles')!.elements).toHaveLength(5);
+
+    const altered = structuredClone(edm4hep);
+    altered.datatypes['edm4hep::MCParticle'].OneToManyRelations!.push('edm4hep::MCParticle grandparents // not in the file');
+    const wrong = await PodioFile.open(resolve(DATA, 'podio-1.10_no-metadata.edm4hep.root'), {
+      ...quiet,
+      datamodels: { edm4hep: altered },
+    });
+    await expect(wrong.readFrame(0)).rejects.toThrow(/does not match the branches of 'MCParticles'.*_MCParticles_grandparents/);
+  });
+
   it('resolves every relation whose target was written', async () => {
     const frame = await file.readFrame(1);
     let resolved = 0;
