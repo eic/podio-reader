@@ -1,0 +1,81 @@
+{
+  "server": "https://key4hep.web.cern.ch/testFiles",
+  "sources": "podio tests/input_files/*.md5 (v01-10); EDM4hep test/backwards_compat/input_files/*.md5 (v01-03-01)",
+  "files": [
+    {
+      "project": "podio",
+      "name": "podio_v00-16_example_frame.root",
+      "md5": "a1065876927fa04f70687ed507dba5a2"
+    },
+    {
+      "project": "podio",
+      "name": "podio_v00-16-02_example_frame.root",
+      "md5": "44fded47f2b01b168d3aece05a52fd43"
+    },
+    {
+      "project": "podio",
+      "name": "podio_v00-16-04_example_frame.root",
+      "md5": "8bd4fa838c6165a6539be86edc5c31ca"
+    },
+    {
+      "project": "podio",
+      "name": "podio_v00-16-05_example_frame.root",
+      "md5": "4851c2cd392d2dff52d0c0804640a581"
+    },
+    {
+      "project": "podio",
+      "name": "podio_v00-16-06_example_frame.root",
+      "md5": "e64e8720a2746ae30c363aa0d4f5935e"
+    },
+    {
+      "project": "podio",
+      "name": "podio_v00-99_example_frame.root",
+      "md5": "f16f21a368a87e630bbab2e764c7360c"
+    },
+    {
+      "project": "podio",
+      "name": "podio_v01-00_example_frame.root",
+      "md5": "6f4166e975a427187a664e9e22fa3c8e"
+    },
+    {
+      "project": "podio",
+      "name": "podio_v01-02_example_frame.root",
+      "md5": "0345df80fe22c893811d20a26319993e"
+    },
+    {
+      "project": "EDM4hep",
+      "name": "edm4hep_v00-99-01_podio_v01-01.root",
+      "md5": "bd4006fb7a56fa765ede88c2920eb351"
+    },
+    {
+      "project": "EDM4hep",
+      "name": "edm4hep_v00-99-02_podio_v01-03.root",
+      "md5": "34d8e1bbd30d356c2077afaf842d18ff"
+    },
+    {
+      "project": "EDM4hep",
+      "name": "edm4hep_v00-99-03_podio_v01-06.root",
+      "md5": "df1c8c9dd1fd4c743d4c33e06815ffdf"
+    },
+    {
+      "project": "EDM4hep",
+      "name": "edm4hep_v00-99-04_podio_v01-06.root",
+      "md5": "ee51a794eff87dc354181a74d3b5a5cf"
+    },
+    {
+      "project": "EDM4hep",
+      "name": "edm4hep_rntuple_v00-99-01_podio_v01-03.root",
+      "md5": "1e1b8bff26a5983ee7371f0e76584bcc"
+    },
+    {
+      "project": "EDM4hep",
+      "name": "edm4hep_rntuple_v00-99-03_podio_v01-06.root",
+      "md5": "807208896bc72e6556975028e2a1cb44"
+    },
+    {
+      "project": "EDM4hep",
+      "name": "edm4hep_rntuple_v00-99-04_podio_v01-06.root",
+      "md5": "535795f911b82ebf775213f4462b9e01"
+    }
+  ]
+}

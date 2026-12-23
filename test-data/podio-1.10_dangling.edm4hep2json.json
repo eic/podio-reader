@@ -1,0 +1,452 @@
+{
+  "Event 0": {
+    "Photons": {
+      "collID": 3293333424,
+      "collSchemaVersion": 7,
+      "collType": "edm4hep::MCParticleCollection",
+      "collection": [
+        {
+          "collectionID": 4294967295,
+          "index": -1
+        },
+        {
+          "collectionID": 4294967295,
+          "index": -1
+        }
+      ],
+      "isSubsetColl": true
+    },
+    "RecoMCLinks": {
+      "collID": 1870458042,
+      "collSchemaVersion": 1,
+      "collType": "podio::LinkCollection<edm4hep::ReconstructedParticle,edm4hep::MCParticle>",
+      "collection": [
+        {
+          "from": {
+            "collectionID": 2071149774,
+            "index": 0
+          },
+          "to": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "weight": 0.5
+        },
+        {
+          "from": {
+            "collectionID": 2071149774,
+            "index": 1
+          },
+          "to": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "weight": 0.75
+        }
+      ],
+      "isSubsetColl": false
+    },
+    "ReconstructedParticles": {
+      "collID": 2071149774,
+      "collSchemaVersion": 7,
+      "collType": "edm4hep::ReconstructedParticleCollection",
+      "collection": [
+        {
+          "PDG": 11,
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": {
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "decayVertex": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "energy": 5.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 3.0
+          },
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "tracks": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ]
+        },
+        {
+          "PDG": -11,
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": {
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "decayVertex": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "energy": 6.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 4.0
+          },
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "tracks": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ]
+        }
+      ],
+      "isSubsetColl": false
+    },
+    "TrackerHits": {
+      "collID": 3372654796,
+      "collSchemaVersion": 7,
+      "collType": "edm4hep::SimTrackerHitCollection",
+      "collection": [
+        {
+          "cellID": 1000,
+          "eDep": 0.009999999776482582,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "particle": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "pathLength": 0.0,
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "cellID": 1001,
+          "eDep": 0.019999999552965164,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "particle": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "pathLength": 0.0,
+          "position": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "cellID": 4611686018427388906,
+          "eDep": 0.029999999329447746,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "particle": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "pathLength": 0.0,
+          "position": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "quality": 0,
+          "time": 0.0
+        }
+      ],
+      "isSubsetColl": false
+    },
+    "edm4hepVersion": "1.3.1",
+    "podioVersion": "1.10.0"
+  },
+  "Event 1": {
+    "Photons": {
+      "collID": 3293333424,
+      "collSchemaVersion": 7,
+      "collType": "edm4hep::MCParticleCollection",
+      "collection": [
+        {
+          "collectionID": 4294967295,
+          "index": -1
+        },
+        {
+          "collectionID": 4294967295,
+          "index": -1
+        }
+      ],
+      "isSubsetColl": true
+    },
+    "RecoMCLinks": {
+      "collID": 1870458042,
+      "collSchemaVersion": 1,
+      "collType": "podio::LinkCollection<edm4hep::ReconstructedParticle,edm4hep::MCParticle>",
+      "collection": [
+        {
+          "from": {
+            "collectionID": 2071149774,
+            "index": 0
+          },
+          "to": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "weight": 0.5
+        },
+        {
+          "from": {
+            "collectionID": 2071149774,
+            "index": 1
+          },
+          "to": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "weight": 0.75
+        }
+      ],
+      "isSubsetColl": false
+    },
+    "ReconstructedParticles": {
+      "collID": 2071149774,
+      "collSchemaVersion": 7,
+      "collType": "edm4hep::ReconstructedParticleCollection",
+      "collection": [
+        {
+          "PDG": 11,
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": {
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "decayVertex": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "energy": 5.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 3.0
+          },
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "tracks": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ]
+        },
+        {
+          "PDG": -11,
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": {
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "decayVertex": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "energy": 6.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 4.0
+          },
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "tracks": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ]
+        }
+      ],
+      "isSubsetColl": false
+    },
+    "TrackerHits": {
+      "collID": 3372654796,
+      "collSchemaVersion": 7,
+      "collType": "edm4hep::SimTrackerHitCollection",
+      "collection": [
+        {
+          "cellID": 1000,
+          "eDep": 0.009999999776482582,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "particle": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "pathLength": 0.0,
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "cellID": 1001,
+          "eDep": 0.019999999552965164,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "particle": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "pathLength": 0.0,
+          "position": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "cellID": 4611686018427388906,
+          "eDep": 0.029999999329447746,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "particle": [
+            {
+              "collectionID": 4294967295,
+              "index": -1
+            }
+          ],
+          "pathLength": 0.0,
+          "position": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "quality": 0,
+          "time": 0.0
+        }
+      ],
+      "isSubsetColl": false
+    },
+    "edm4hepVersion": "1.3.1",
+    "podioVersion": "1.10.0"
+  }
+}

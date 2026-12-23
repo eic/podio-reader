@@ -1,0 +1,2075 @@
+{
+  "Event 0": {
+    "EmptyClusters": {
+      "collID": 4281900576,
+      "collType": "edm4hep::ClusterCollection",
+      "collection": []
+    },
+    "MCParticles": {
+      "collID": 2714477136,
+      "collType": "edm4hep::MCParticleCollection",
+      "collection": [
+        {
+          "PDG": 23,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [
+            {
+              "collectionID": 2714477136,
+              "index": 1
+            },
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 2,
+          "mass": 0.0,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 10.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [],
+          "simulatorStatus": 0,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 0.0,
+          "vertex": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        {
+          "PDG": 11,
+          "charge": -1.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 0.1,
+          "momentum": {
+            "x": 0.10000000149011612,
+            "y": 0.20000000298023224,
+            "z": 11.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 0
+            }
+          ],
+          "simulatorStatus": 1,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 0.5,
+          "vertex": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 3.0
+          }
+        },
+        {
+          "PDG": -11,
+          "charge": 1.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [
+            {
+              "collectionID": 2714477136,
+              "index": 3
+            },
+            {
+              "collectionID": 2714477136,
+              "index": 4
+            }
+          ],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 0.2,
+          "momentum": {
+            "x": 0.20000000298023224,
+            "y": 0.4000000059604645,
+            "z": 12.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 0
+            }
+          ],
+          "simulatorStatus": 2,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 1.0,
+          "vertex": {
+            "x": 2.0,
+            "y": 4.0,
+            "z": 6.0
+          }
+        },
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 0.30000000000000004,
+          "momentum": {
+            "x": 0.30000001192092896,
+            "y": 0.6000000238418579,
+            "z": 13.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 3,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 1.5,
+          "vertex": {
+            "x": 3.0,
+            "y": 6.0,
+            "z": 9.0
+          }
+        },
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 0.4,
+          "momentum": {
+            "x": 0.4000000059604645,
+            "y": 0.800000011920929,
+            "z": 14.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 4,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 2.0,
+          "vertex": {
+            "x": 4.0,
+            "y": 8.0,
+            "z": 12.0
+          }
+        }
+      ]
+    },
+    "Photons": {
+      "collID": 3293333424,
+      "collType": "edm4hep::MCParticleCollection",
+      "collection": [
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 0.30000000000000004,
+          "momentum": {
+            "x": 0.30000001192092896,
+            "y": 0.6000000238418579,
+            "z": 13.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 3,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 1.5,
+          "vertex": {
+            "x": 3.0,
+            "y": 6.0,
+            "z": 9.0
+          }
+        },
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 0.4,
+          "momentum": {
+            "x": 0.4000000059604645,
+            "y": 0.800000011920929,
+            "z": 14.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 4,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 2.0,
+          "vertex": {
+            "x": 4.0,
+            "y": 8.0,
+            "z": 12.0
+          }
+        }
+      ]
+    },
+    "RecoMCLinks": {
+      "collID": 1870458042,
+      "collType": "edm4hep::MCRecoParticleAssociationCollection",
+      "collection": [
+        {
+          "rec": {
+            "collectionID": 2071149774,
+            "index": 0
+          },
+          "sim": {
+            "collectionID": 2714477136,
+            "index": 1
+          },
+          "weight": 0.5
+        },
+        {
+          "rec": {
+            "collectionID": 2071149774,
+            "index": 1
+          },
+          "sim": {
+            "collectionID": 2714477136,
+            "index": 2
+          },
+          "weight": 0.75
+        }
+      ]
+    },
+    "ReconstructedParticles": {
+      "collID": 2071149774,
+      "collType": "edm4hep::ReconstructedParticleCollection",
+      "collection": [
+        {
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "energy": 5.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 3.0
+          },
+          "particleIDUsed": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "particleIDs": [],
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "startVertex": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "tracks": [
+            {
+              "collectionID": 1178900965,
+              "index": 0
+            }
+          ],
+          "type": 11
+        },
+        {
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "energy": 6.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 4.0
+          },
+          "particleIDUsed": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "particleIDs": [],
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "startVertex": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "tracks": [
+            {
+              "collectionID": 1178900965,
+              "index": 1
+            }
+          ],
+          "type": -11
+        }
+      ]
+    },
+    "TrackerHits": {
+      "collID": 3372654796,
+      "collType": "edm4hep::SimTrackerHitCollection",
+      "collection": [
+        {
+          "EDep": 0.009999999776482582,
+          "MCParticle": {
+            "collectionID": 2714477136,
+            "index": 1
+          },
+          "cellID": 1000,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "pathLength": 0.0,
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "EDep": 0.019999999552965164,
+          "MCParticle": {
+            "collectionID": 2714477136,
+            "index": 2
+          },
+          "cellID": 1001,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "pathLength": 0.0,
+          "position": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "EDep": 0.029999999329447746,
+          "MCParticle": {
+            "collectionID": 2714477136,
+            "index": 3
+          },
+          "cellID": 4611686018427388906,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "pathLength": 0.0,
+          "position": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "quality": 0,
+          "time": 0.0
+        }
+      ]
+    },
+    "Tracks": {
+      "collID": 1178900965,
+      "collType": "edm4hep::TrackCollection",
+      "collection": [
+        {
+          "chi2": 0.0,
+          "dEdx": 0.0,
+          "dEdxError": 0.0,
+          "dxQuantities": [],
+          "ndf": 3,
+          "radiusOfInnermostHit": 0.0,
+          "subdetectorHitNumbers": [
+            2
+          ],
+          "trackStates": [
+            {
+              "D0": 0.0,
+              "Z0": 0.0,
+              "covMatrix": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location": 0,
+              "omega": 0.0,
+              "phi": 0.0,
+              "referencePoint": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "tanLambda": 0.0,
+              "time": 0.0
+            }
+          ],
+          "trackerHits": [],
+          "tracks": [],
+          "type": 0
+        },
+        {
+          "chi2": 1.5,
+          "dEdx": 0.0,
+          "dEdxError": 0.0,
+          "dxQuantities": [],
+          "ndf": 3,
+          "radiusOfInnermostHit": 0.0,
+          "subdetectorHitNumbers": [
+            3
+          ],
+          "trackStates": [
+            {
+              "D0": 0.0,
+              "Z0": 0.0,
+              "covMatrix": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location": 0,
+              "omega": 0.0,
+              "phi": 0.0,
+              "referencePoint": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "tanLambda": 0.0,
+              "time": 0.0
+            },
+            {
+              "D0": 0.10000000149011612,
+              "Z0": 0.0,
+              "covMatrix": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location": 1,
+              "omega": 0.0,
+              "phi": 0.0,
+              "referencePoint": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "tanLambda": 0.0,
+              "time": 0.0
+            }
+          ],
+          "trackerHits": [],
+          "tracks": [
+            {
+              "collectionID": 1178900965,
+              "index": 0
+            }
+          ],
+          "type": 1
+        }
+      ]
+    },
+    "edm4hepVersion": "0.10.5",
+    "podioVersion": "0.17.4"
+  },
+  "Event 1": {
+    "EmptyClusters": {
+      "collID": 4281900576,
+      "collType": "edm4hep::ClusterCollection",
+      "collection": []
+    },
+    "MCParticles": {
+      "collID": 2714477136,
+      "collType": "edm4hep::MCParticleCollection",
+      "collection": [
+        {
+          "PDG": 23,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [
+            {
+              "collectionID": 2714477136,
+              "index": 1
+            },
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 2,
+          "mass": 1.0,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 10.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [],
+          "simulatorStatus": 0,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 0.0,
+          "vertex": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          }
+        },
+        {
+          "PDG": 11,
+          "charge": -1.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 1.1,
+          "momentum": {
+            "x": 0.10000000149011612,
+            "y": 0.20000000298023224,
+            "z": 11.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 0
+            }
+          ],
+          "simulatorStatus": 1,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 0.5,
+          "vertex": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 4.0
+          }
+        },
+        {
+          "PDG": -11,
+          "charge": 1.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [
+            {
+              "collectionID": 2714477136,
+              "index": 3
+            },
+            {
+              "collectionID": 2714477136,
+              "index": 4
+            }
+          ],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 1.2,
+          "momentum": {
+            "x": 0.20000000298023224,
+            "y": 0.4000000059604645,
+            "z": 12.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 0
+            }
+          ],
+          "simulatorStatus": 2,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 1.0,
+          "vertex": {
+            "x": 2.0,
+            "y": 4.0,
+            "z": 7.0
+          }
+        },
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 1.3,
+          "momentum": {
+            "x": 0.30000001192092896,
+            "y": 0.6000000238418579,
+            "z": 13.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 3,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 1.5,
+          "vertex": {
+            "x": 3.0,
+            "y": 6.0,
+            "z": 10.0
+          }
+        },
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 1.4,
+          "momentum": {
+            "x": 0.4000000059604645,
+            "y": 0.800000011920929,
+            "z": 14.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 4,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 2.0,
+          "vertex": {
+            "x": 4.0,
+            "y": 8.0,
+            "z": 13.0
+          }
+        }
+      ]
+    },
+    "Photons": {
+      "collID": 3293333424,
+      "collType": "edm4hep::MCParticleCollection",
+      "collection": [
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 1.3,
+          "momentum": {
+            "x": 0.30000001192092896,
+            "y": 0.6000000238418579,
+            "z": 13.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 3,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 1.5,
+          "vertex": {
+            "x": 3.0,
+            "y": 6.0,
+            "z": 10.0
+          }
+        },
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 1.4,
+          "momentum": {
+            "x": 0.4000000059604645,
+            "y": 0.800000011920929,
+            "z": 14.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 4,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 2.0,
+          "vertex": {
+            "x": 4.0,
+            "y": 8.0,
+            "z": 13.0
+          }
+        }
+      ]
+    },
+    "RecoMCLinks": {
+      "collID": 1870458042,
+      "collType": "edm4hep::MCRecoParticleAssociationCollection",
+      "collection": [
+        {
+          "rec": {
+            "collectionID": 2071149774,
+            "index": 0
+          },
+          "sim": {
+            "collectionID": 2714477136,
+            "index": 1
+          },
+          "weight": 0.5
+        },
+        {
+          "rec": {
+            "collectionID": 2071149774,
+            "index": 1
+          },
+          "sim": {
+            "collectionID": 2714477136,
+            "index": 2
+          },
+          "weight": 0.75
+        }
+      ]
+    },
+    "ReconstructedParticles": {
+      "collID": 2071149774,
+      "collType": "edm4hep::ReconstructedParticleCollection",
+      "collection": [
+        {
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "energy": 5.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 3.0
+          },
+          "particleIDUsed": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "particleIDs": [],
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "startVertex": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "tracks": [
+            {
+              "collectionID": 1178900965,
+              "index": 0
+            }
+          ],
+          "type": 11
+        },
+        {
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "energy": 6.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 4.0
+          },
+          "particleIDUsed": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "particleIDs": [],
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "startVertex": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "tracks": [
+            {
+              "collectionID": 1178900965,
+              "index": 1
+            }
+          ],
+          "type": -11
+        }
+      ]
+    },
+    "TrackerHits": {
+      "collID": 3372654796,
+      "collType": "edm4hep::SimTrackerHitCollection",
+      "collection": [
+        {
+          "EDep": 0.009999999776482582,
+          "MCParticle": {
+            "collectionID": 2714477136,
+            "index": 1
+          },
+          "cellID": 1000,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "pathLength": 0.0,
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "EDep": 0.019999999552965164,
+          "MCParticle": {
+            "collectionID": 2714477136,
+            "index": 2
+          },
+          "cellID": 1001,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "pathLength": 0.0,
+          "position": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "EDep": 0.029999999329447746,
+          "MCParticle": {
+            "collectionID": 2714477136,
+            "index": 3
+          },
+          "cellID": 4611686018427388906,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "pathLength": 0.0,
+          "position": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "quality": 0,
+          "time": 0.0
+        }
+      ]
+    },
+    "Tracks": {
+      "collID": 1178900965,
+      "collType": "edm4hep::TrackCollection",
+      "collection": [
+        {
+          "chi2": 0.0,
+          "dEdx": 0.0,
+          "dEdxError": 0.0,
+          "dxQuantities": [],
+          "ndf": 3,
+          "radiusOfInnermostHit": 0.0,
+          "subdetectorHitNumbers": [
+            2
+          ],
+          "trackStates": [
+            {
+              "D0": 0.0,
+              "Z0": 0.0,
+              "covMatrix": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location": 0,
+              "omega": 0.0,
+              "phi": 0.0,
+              "referencePoint": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "tanLambda": 0.0,
+              "time": 0.0
+            }
+          ],
+          "trackerHits": [],
+          "tracks": [],
+          "type": 0
+        },
+        {
+          "chi2": 1.5,
+          "dEdx": 0.0,
+          "dEdxError": 0.0,
+          "dxQuantities": [],
+          "ndf": 3,
+          "radiusOfInnermostHit": 0.0,
+          "subdetectorHitNumbers": [
+            3
+          ],
+          "trackStates": [
+            {
+              "D0": 0.0,
+              "Z0": 0.0,
+              "covMatrix": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location": 0,
+              "omega": 0.0,
+              "phi": 0.0,
+              "referencePoint": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "tanLambda": 0.0,
+              "time": 0.0
+            },
+            {
+              "D0": 0.10000000149011612,
+              "Z0": 0.0,
+              "covMatrix": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location": 1,
+              "omega": 0.0,
+              "phi": 0.0,
+              "referencePoint": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "tanLambda": 0.0,
+              "time": 0.0
+            }
+          ],
+          "trackerHits": [],
+          "tracks": [
+            {
+              "collectionID": 1178900965,
+              "index": 0
+            }
+          ],
+          "type": 1
+        }
+      ]
+    },
+    "edm4hepVersion": "0.10.5",
+    "podioVersion": "0.17.4"
+  },
+  "Event 2": {
+    "EmptyClusters": {
+      "collID": 4281900576,
+      "collType": "edm4hep::ClusterCollection",
+      "collection": []
+    },
+    "MCParticles": {
+      "collID": 2714477136,
+      "collType": "edm4hep::MCParticleCollection",
+      "collection": [
+        {
+          "PDG": 23,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [
+            {
+              "collectionID": 2714477136,
+              "index": 1
+            },
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 2,
+          "mass": 2.0,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 10.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [],
+          "simulatorStatus": 0,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 0.0,
+          "vertex": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 2.0
+          }
+        },
+        {
+          "PDG": 11,
+          "charge": -1.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 2.1,
+          "momentum": {
+            "x": 0.10000000149011612,
+            "y": 0.20000000298023224,
+            "z": 11.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 0
+            }
+          ],
+          "simulatorStatus": 1,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 0.5,
+          "vertex": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 5.0
+          }
+        },
+        {
+          "PDG": -11,
+          "charge": 1.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [
+            {
+              "collectionID": 2714477136,
+              "index": 3
+            },
+            {
+              "collectionID": 2714477136,
+              "index": 4
+            }
+          ],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 2.2,
+          "momentum": {
+            "x": 0.20000000298023224,
+            "y": 0.4000000059604645,
+            "z": 12.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 0
+            }
+          ],
+          "simulatorStatus": 2,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 1.0,
+          "vertex": {
+            "x": 2.0,
+            "y": 4.0,
+            "z": 8.0
+          }
+        },
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 2.3,
+          "momentum": {
+            "x": 0.30000001192092896,
+            "y": 0.6000000238418579,
+            "z": 13.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 3,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 1.5,
+          "vertex": {
+            "x": 3.0,
+            "y": 6.0,
+            "z": 11.0
+          }
+        },
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 2.4,
+          "momentum": {
+            "x": 0.4000000059604645,
+            "y": 0.800000011920929,
+            "z": 14.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 4,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 2.0,
+          "vertex": {
+            "x": 4.0,
+            "y": 8.0,
+            "z": 14.0
+          }
+        }
+      ]
+    },
+    "Photons": {
+      "collID": 3293333424,
+      "collType": "edm4hep::MCParticleCollection",
+      "collection": [
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 2.3,
+          "momentum": {
+            "x": 0.30000001192092896,
+            "y": 0.6000000238418579,
+            "z": 13.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 3,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 1.5,
+          "vertex": {
+            "x": 3.0,
+            "y": 6.0,
+            "z": 11.0
+          }
+        },
+        {
+          "PDG": 22,
+          "charge": 0.0,
+          "colorFlow": {
+            "a": 0,
+            "b": 0
+          },
+          "daughters": [],
+          "endpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "generatorStatus": 1,
+          "mass": 2.4,
+          "momentum": {
+            "x": 0.4000000059604645,
+            "y": 0.800000011920929,
+            "z": 14.0
+          },
+          "momentumAtEndpoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "parents": [
+            {
+              "collectionID": 2714477136,
+              "index": 2
+            }
+          ],
+          "simulatorStatus": 4,
+          "spin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "time": 2.0,
+          "vertex": {
+            "x": 4.0,
+            "y": 8.0,
+            "z": 14.0
+          }
+        }
+      ]
+    },
+    "RecoMCLinks": {
+      "collID": 1870458042,
+      "collType": "edm4hep::MCRecoParticleAssociationCollection",
+      "collection": [
+        {
+          "rec": {
+            "collectionID": 2071149774,
+            "index": 0
+          },
+          "sim": {
+            "collectionID": 2714477136,
+            "index": 1
+          },
+          "weight": 0.5
+        },
+        {
+          "rec": {
+            "collectionID": 2071149774,
+            "index": 1
+          },
+          "sim": {
+            "collectionID": 2714477136,
+            "index": 2
+          },
+          "weight": 0.75
+        }
+      ]
+    },
+    "ReconstructedParticles": {
+      "collID": 2071149774,
+      "collType": "edm4hep::ReconstructedParticleCollection",
+      "collection": [
+        {
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "energy": 5.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 3.0
+          },
+          "particleIDUsed": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "particleIDs": [],
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "startVertex": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "tracks": [
+            {
+              "collectionID": 1178900965,
+              "index": 0
+            }
+          ],
+          "type": 11
+        },
+        {
+          "charge": 0.0,
+          "clusters": [],
+          "covMatrix": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "energy": 6.0,
+          "goodnessOfPID": 0.0,
+          "mass": 0.0,
+          "momentum": {
+            "x": 1.0,
+            "y": 2.0,
+            "z": 4.0
+          },
+          "particleIDUsed": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "particleIDs": [],
+          "particles": [],
+          "referencePoint": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "startVertex": {
+            "collectionID": 4294967295,
+            "index": -1
+          },
+          "tracks": [
+            {
+              "collectionID": 1178900965,
+              "index": 1
+            }
+          ],
+          "type": -11
+        }
+      ]
+    },
+    "TrackerHits": {
+      "collID": 3372654796,
+      "collType": "edm4hep::SimTrackerHitCollection",
+      "collection": [
+        {
+          "EDep": 0.009999999776482582,
+          "MCParticle": {
+            "collectionID": 2714477136,
+            "index": 1
+          },
+          "cellID": 1000,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "pathLength": 0.0,
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "EDep": 0.019999999552965164,
+          "MCParticle": {
+            "collectionID": 2714477136,
+            "index": 2
+          },
+          "cellID": 1001,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "pathLength": 0.0,
+          "position": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "quality": 0,
+          "time": 0.0
+        },
+        {
+          "EDep": 0.029999999329447746,
+          "MCParticle": {
+            "collectionID": 2714477136,
+            "index": 3
+          },
+          "cellID": 4611686018427388906,
+          "momentum": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "pathLength": 0.0,
+          "position": {
+            "x": 2.0,
+            "y": 2.0,
+            "z": 2.0
+          },
+          "quality": 0,
+          "time": 0.0
+        }
+      ]
+    },
+    "Tracks": {
+      "collID": 1178900965,
+      "collType": "edm4hep::TrackCollection",
+      "collection": [
+        {
+          "chi2": 0.0,
+          "dEdx": 0.0,
+          "dEdxError": 0.0,
+          "dxQuantities": [],
+          "ndf": 3,
+          "radiusOfInnermostHit": 0.0,
+          "subdetectorHitNumbers": [
+            2
+          ],
+          "trackStates": [
+            {
+              "D0": 0.0,
+              "Z0": 0.0,
+              "covMatrix": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location": 0,
+              "omega": 0.0,
+              "phi": 0.0,
+              "referencePoint": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "tanLambda": 0.0,
+              "time": 0.0
+            }
+          ],
+          "trackerHits": [],
+          "tracks": [],
+          "type": 0
+        },
+        {
+          "chi2": 1.5,
+          "dEdx": 0.0,
+          "dEdxError": 0.0,
+          "dxQuantities": [],
+          "ndf": 3,
+          "radiusOfInnermostHit": 0.0,
+          "subdetectorHitNumbers": [
+            3
+          ],
+          "trackStates": [
+            {
+              "D0": 0.0,
+              "Z0": 0.0,
+              "covMatrix": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location": 0,
+              "omega": 0.0,
+              "phi": 0.0,
+              "referencePoint": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "tanLambda": 0.0,
+              "time": 0.0
+            },
+            {
+              "D0": 0.10000000149011612,
+              "Z0": 0.0,
+              "covMatrix": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "location": 1,
+              "omega": 0.0,
+              "phi": 0.0,
+              "referencePoint": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "tanLambda": 0.0,
+              "time": 0.0
+            }
+          ],
+          "trackerHits": [],
+          "tracks": [
+            {
+              "collectionID": 1178900965,
+              "index": 0
+            }
+          ],
+          "type": 1
+        }
+      ]
+    },
+    "edm4hepVersion": "0.10.5",
+    "podioVersion": "0.17.4"
+  }
+}

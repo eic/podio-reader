@@ -1,0 +1,44 @@
+{
+  "name": "podio-reader",
+  "version": "0.1.0",
+  "description": "Read podio Frame files (EDM4hep or any podio datamodel; TTree or RNTuple) in the browser or node through JSROOT: objects with their relations, or edm4hep2json's JSON.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build",
+    "fetch-official-test-files": "node scripts/fetch-official-test-files.mjs"
+  },
+  "keywords": [
+    "podio",
+    "edm4hep",
+    "root",
+    "jsroot",
+    "rntuple",
+    "hep"
+  ],
+  "peerDependencies": {
+    "jsroot": ">=7.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "jsroot": "7.11.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.3"
+  }
+}
