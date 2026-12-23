@@ -22,6 +22,27 @@ const event = await file.readEventJson(0);        // edm4hep2json's event format
 const events = await file.readEventsJson([0, 1]); // { "Event 0": ..., "Event 1": ... }
 ```
 
+## In the browser without a bundler
+
+The package is plain ES modules. An import map is enough, for instance with
+unpkg:
+
+```html
+<script type="importmap">
+{ "imports": {
+  "podio-reader":   "https://unpkg.com/podio-reader@0.1.0/dist/index.js",
+  "jsroot/io":      "https://unpkg.com/jsroot@7.11.2/modules/io.mjs",
+  "jsroot/tree":    "https://unpkg.com/jsroot@7.11.2/modules/tree.mjs",
+  "jsroot/rntuple": "https://unpkg.com/jsroot@7.11.2/modules/rntuple.mjs"
+} }
+</script>
+<script type="module">
+  import { PodioFile } from 'podio-reader';
+  const file = await PodioFile.open(pickedFile);   // a File from <input type="file">
+  console.log(await file.readEventJson(0));
+</script>
+```
+
 ## Objects
 
 `readFrame` returns plain objects:
@@ -186,3 +207,26 @@ produced: podio and EDM4hep built against the `ROOT` wheel from PyPI, with
 their MD5s, in `test-data/official-files.json`. They come from
 `key4hep.web.cern.ch/testFiles`, where podio's and EDM4hep's CMake
 `ExternalData` fetch them.
+
+## Releasing
+
+1. Set `"version"` in `package.json`. Commit it and push.
+2. Tag it and push the tag. For example, for version 0.1.0:
+
+   ```bash
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+
+`.github/workflows/release.yaml` does the rest:
+- checks that the tag matches the version;
+- runs the typecheck and the tests;
+- publishes the tarball to npm with provenance (dist-tag `next` for
+  prerelease versions);
+- creates a GitHub Release with the same tarball attached.
+
+npm authentication:
+- The first release needs an npm automation token in the repository secret
+  `NPM_TOKEN`.
+- Afterwards, configure npm trusted publishing for `eic/podio-reader` with
+  workflow `release.yaml`. Then remove the secret.

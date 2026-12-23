@@ -1,0 +1,68 @@
+name: Release
+
+# Push a tag vX.Y.Z (matching package.json "version") to publish podio-reader
+# to npm and create a GitHub Release with the same tarball attached.
+# A version with a prerelease part (1.2.0-beta.1) is published under the npm
+# dist-tag "next" and marked as a prerelease.
+#
+# npm authentication: the NPM_TOKEN repository secret, or - once npm
+# "trusted publishing" is configured for eic/podio-reader and this workflow
+# file - no secret at all (npm >= 11.5.1 then uses this job's OIDC token).
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write   # create the GitHub Release
+  id-token: write   # npm provenance and trusted publishing
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Tag matches package.json version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          case "$version" in
+            *-*) echo "NPM_DIST_TAG=next" >> "$GITHUB_ENV"; echo "PRERELEASE=--prerelease" >> "$GITHUB_ENV" ;;
+            *)   echo "NPM_DIST_TAG=latest" >> "$GITHUB_ENV"; echo "PRERELEASE=" >> "$GITHUB_ENV" ;;
+          esac
+
+      - run: npm ci
+      - run: npm run typecheck
+      # podio's and EDM4hep's own test files; their specs skip if the server is down
+      - run: npm run fetch-official-test-files
+        continue-on-error: true
+      - run: npm test
+
+      - name: Pack
+        run: |
+          npm pack   # runs the build (prepack)
+          ls -l "podio-reader-$VERSION.tgz"
+
+      # trusted publishing needs npm >= 11.5.1
+      - run: npm install -g npm@^11.5.1
+
+      - name: Publish to npm
+        run: npm publish "podio-reader-$VERSION.tgz" --provenance --access public --tag "$NPM_DIST_TAG"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: GitHub Release
+        run: gh release create "$GITHUB_REF_NAME" "podio-reader-$VERSION.tgz" --verify-tag --generate-notes $PRERELEASE
+        env:
+          GH_TOKEN: ${{ github.token }}
